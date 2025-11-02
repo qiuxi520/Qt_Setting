@@ -1,0 +1,22 @@
+{
+    "configurations": [
+        {
+            "name": "Win32",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/Build/**",
+                "D:/Qt/5.15.2/mingw81_64/include/**",
+                "D:/opencv_lib/include"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "windowsSdkVersion": "10.0.22621.0",
+            "intelliSenseMode": "windows-gcc-x64",
+            "compilerPath": "D:/Qt/Tools/mingw810_64/bin/g++"
+        }
+    ],
+    "version": 4
+}

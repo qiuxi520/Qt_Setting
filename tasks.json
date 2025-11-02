@@ -1,0 +1,143 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "mkdir",
+            "type": "shell",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "command": "mkdir",
+            "args": [
+                "-Force",
+                "build"
+            ]
+        },
+        {
+            "label": "qmake-debug",
+            "type": "shell",
+            "options": {
+                "cwd": "${workspaceFolder}/build"
+            },
+            "command": "D:/Qt/5.15.2/mingw81_64/bin/qmake.exe",
+            "args": [
+                "../${workspaceFolderBasename}.pro",
+                "-spec",
+                "win32-g++",
+                "CONFIG+=debug",
+                "CONFIG+=qml_debug"
+            ],
+            "dependsOn": [
+                "mkdir"
+            ]
+        },
+        {
+            "label": "make-debug",
+            "type": "shell",
+            "options": {
+                "cwd": "${workspaceFolder}/build"
+            },
+            "command": "D:/Qt/Tools/mingw810_64/bin/mingw32-make.exe",
+            "args": [
+                "-j12"
+            ],
+            "dependsOn": [
+                "qmake-debug"
+            ]
+        },
+        {
+            "label": "run-debug",
+            "type": "process",
+            "options": {
+                "cwd": "${workspaceFolder}/build",
+                "env": {
+                    "PATH": "D:/Qt/5.15.2/mingw81_64/bin;D:/opencv_lib/bin;${env:PATH}"
+                }
+            },
+            "command": "${workspaceFolderBasename}.exe",
+            "dependsOn": [
+                "make-debug"
+            ]
+        },
+        {
+            "label": "qmake-release",
+            "type": "shell",
+            "options": {
+                "cwd": "${workspaceFolder}/build"
+            },
+            "command": "D:/Qt/5.15.2/mingw81_64/bin/qmake.exe",
+            "args": [
+                "../${workspaceFolderBasename}.pro",
+                "-spec",
+                "win32-g++",
+                "CONFIG+=qtquickcompiler"
+            ],
+            "dependsOn": [
+                "mkdir"
+            ]
+        },
+        {
+            "label": "make-release",
+            "type": "shell",
+            "options": {
+                "cwd": "${workspaceFolder}/build"
+            },
+            "command": "D:/Qt/Tools/mingw810_64/bin/mingw32-make.exe",
+            "args": [
+                "-j12"
+            ],
+            "dependsOn": [
+                "qmake-release"
+            ]
+        },
+        {
+            "label": "run-release",
+            "type": "process",
+            "options": {
+                "cwd": "${workspaceFolder}/build",
+                "env": {
+                    "PATH": "D:/Qt/5.15.2/mingw81_64/bin;D:/opencv_lib/bin;${env:PATH}"
+                }
+            },
+            "command": "${workspaceFolderBasename}.exe",
+            "dependsOn": [
+                "make-release"
+            ]
+        },
+        {
+            "label": "clean",
+            "type": "shell",
+            "options": {
+                "cwd": "${workspaceFolder}/build"
+            },
+            "command": "D:/Qt/Tools/mingw810_64/bin/mingw32-make.exe",
+            "args": [
+                "clean"
+            ]
+        },
+        {
+            "label": "build-and-run-release",
+            "type": "shell",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "qmake-release",
+                "make-release",
+                "run-release"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "build-and-run-debug",
+            "type": "shell",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "qmake-debug",
+                "make-debug",
+                "run-debug"
+            ]
+        }
+    ]
+}

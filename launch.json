@@ -1,0 +1,59 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run Release",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/release/${workspaceFolderBasename}.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "D:/Qt/5.15.2/mingw81_64/bin;${env:PATH}"
+                }
+            ],  
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "D:/Qt/Tools/mingw810_64/bin/gdb.exe",
+            "preLaunchTask": "make-release", // 自动构建
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+
+        {
+            "name": "Run Debug", //修改后
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/${workspaceFolderBasename}.exe", //写完整路径
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}", //工作目录，项目根目录
+            "environment": [
+                 {
+                    "name": "PATH",
+                    "value": "D:/Qt/5.15.2/mingw81_64/bin;${env:PATH}"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "D:/Qt/Tools/mingw810_64/bin/gdb.exe", //选择MinGW中的gdb
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "make-debug", //这跟depend[]很像啊，make就行了，用make编译出exe
+        },
+
+    ]
+}
